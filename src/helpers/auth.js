@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = '/api';
+// Use environment variable for production, fallback to proxy for development
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 // Authentication helper functions
 export const login = async (email, password) => {
